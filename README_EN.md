@@ -2,7 +2,7 @@
 
 Modern random image API with smart format negotiation and security protection
 
-![logo](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
+![image](http://image.mysqil.com/upload/202505/68126211d14ae6.31492300.webp)
 
 ## Features
 
