@@ -105,7 +105,7 @@ if ($currentIPCount >= $rateLimitThreshold) {
 // 根据模式选择处理方式
 if (REDIRECT_MODE == 1) {
     // 模式1：从目录读取图片
-    $imageDir = __DIR__ . '/images/';
+    $imageDir = __DIR__ . '/images/pe/';
     if (!is_dir($imageDir)) {
         header('HTTP/1.1 500 Internal Server Error');
         die('Images directory not found');
