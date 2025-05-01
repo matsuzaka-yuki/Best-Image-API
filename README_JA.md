@@ -1,3 +1,5 @@
+[English](README.md) | [简体中文](README.md) | [繁體中文](README_zh-TW.md) | 日本語
+
 現代的なランダム画像API、インテリジェントなフォーマットネゴシエーションとセキュリティ保護をサポート
 
 ![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
