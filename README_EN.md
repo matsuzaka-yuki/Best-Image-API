@@ -15,6 +15,9 @@ Modern Random Image API with Intelligent Format Negotiation and Security Protect
 - 📊 Access log recording
 - 😊AVIF image support (in development)
 
+## Security Note
+- 🔑 Default admin password: 123456 (can be modified in configuration files)
+
 ## Quick Deployment
 
 ### Requirements
