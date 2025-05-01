@@ -1,0 +1,29 @@
+{
+    "maintenanceMode": false,
+    "smartFormatSelection": true,
+    "rateLimitEnabled": true,
+    "hotlinkProtection": false,
+    "nginxCacheEnabled": false,
+    "redisEnabled": false,
+    "redirectMode": "1",
+    "rateLimitThreshold": "1",
+    "supportedFormats": [
+        "webp",
+        "jpg",
+        "jpeg",
+        "png",
+        "gif"
+    ],
+    "imageDir": "images\/",
+    "blacklistFile": "blacklist.txt",
+    "whitelistFile": "whitelist.txt",
+    "rateLimitFile": "rate_limit.txt",
+    "allowedDomains": [
+        "example.com",
+        "yourdomain.com"
+    ],
+    "redisHost": "localhost",
+    "redisPort": "6379",
+    "redisPassword": "",
+    "redisDatabase": "0"
+}
