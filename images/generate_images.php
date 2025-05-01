@@ -68,7 +68,7 @@ if (!extension_loaded('gd')) {
 }
 
 // 图片目录路径
-$imageDir = __DIR__ . '/images/text';
+$imageDir = __DIR__ . '/pc/';
 if (!is_dir($imageDir)) {
     die('图片目录不存在');
 }

@@ -1,12 +1,12 @@
 {
     "maintenanceMode": false,
-    "smartFormatSelection": true,
-    "rateLimitEnabled": true,
+    "smartFormatSelection": false,
+    "rateLimitEnabled": false,
     "hotlinkProtection": false,
     "nginxCacheEnabled": false,
-    "redisEnabled": false,
+    "redisEnabled": true,
     "redirectMode": "1",
-    "rateLimitThreshold": "15",
+    "rateLimitThreshold": "3",
     "supportedFormats": [],
     "imageDir": null,
     "blacklistFile": "blacklist.txt",
@@ -16,7 +16,7 @@
         "example.com",
         "yourdomain.com"
     ],
-    "redisHost": "localhost",
+    "redisHost": "127.0.0.1",
     "redisPort": "6379",
     "redisPassword": "",
     "redisDatabase": "0"

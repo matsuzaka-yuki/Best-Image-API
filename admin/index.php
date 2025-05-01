@@ -23,7 +23,7 @@ if (isset($_POST['password'])) {
 // 处理登出请求
 if (isset($_GET['logout'])) {
     session_destroy();
-    header('Location: admin.php');
+    header('Location: index.php');
     exit;
 }
 
@@ -128,9 +128,9 @@ if (!$loggedIn) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>管理员登录</title>
         <style>
-            body {
+                        body {
                 font-family: Arial, sans-serif;
-                background-color: #f5f5f5;
+                background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -139,47 +139,55 @@ if (!$loggedIn) {
             }
             .container {
                 text-align: center;
-                background-color: white;
+                background-color: rgba(255, 255, 255, 0.9);
                 padding: 30px;
-                border-radius: 8px;
-                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
                 width: 350px;
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
             }
             h1 {
-                color: #333;
+                color: #5b2c6f;
                 margin-bottom: 20px;
             }
             input[type="password"] {
-                padding: 10px;
+                padding: 12px;
                 border: 1px solid #ddd;
-                border-radius: 4px;
+                border-radius: 6px;
                 font-size: 16px;
                 margin-bottom: 15px;
                 width: 100%;
                 box-sizing: border-box;
+                background-color: rgba(255, 255, 255, 0.8);
             }
             input[type="submit"] {
-                background-color: #4CAF50;
+                background: linear-gradient(to right, #9b59b6, #8e44ad);
                 color: white;
                 border: none;
-                padding: 10px 20px;
-                border-radius: 4px;
+                padding: 12px 20px;
+                border-radius: 6px;
                 cursor: pointer;
                 font-size: 16px;
                 width: 100%;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
             }
             input[type="submit"]:hover {
-                background-color: #45a049;
+                background: linear-gradient(to right, #8e44ad, #9b59b6);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(142, 68, 173, 0.6);
             }
             .error {
-                color: red;
+                color: #ff6b6b;
                 margin-bottom: 15px;
+                text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
             }
         </style>
     </head>
     <body>
         <div class="container">
-            <h1>图片API管理登录</h1>
+            <h1>Best Image API管理登录</h1>
             '.(!empty($loginError) ? '<div class="error">'.$loginError.'</div>' : '').'<form method="post">
                 请输入密码: <input type="password" name="password" />
                 <input type="submit" value="登录" />
@@ -197,7 +205,7 @@ if (!$loggedIn) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>图片API配置管理</title>
+    <title>Best Image API Admin</title>
     <link rel="stylesheet" href="admin.css">
         
   
@@ -205,10 +213,10 @@ if (!$loggedIn) {
 <body>
     <div class="container">
         <div class="logout-link">
-            <a href="admin.php?logout=1">退出登录</a>
+       
         </div>
         
-        <h1>图片API配置管理</h1>
+        <h1>Best Image API管理员后台</h1>
         
         <div class="success-message" style="display: <?php echo isset($configSaved) ? 'block' : 'none'; ?>">
             配置已成功保存！
@@ -312,8 +320,8 @@ if (!$loggedIn) {
                 <small style="display: block; margin-top: 10px; color: #666;">注意：只有在启用Redis缓存选项后，以上配置才会生效</small>
             </div>
             
-            <button type="submit" name="save_config" id="saveConfig">保存配置</button>
-            <button type="button" onclick="window.location.href='generate_images.php'">图片格式转换工具</button>
+            <button type="submit" name="save_config" id="saveConfig">保存所有配置</button>
+            
             
             <div class="section">
                 <h2 class="section-title">黑名单管理</h2>
@@ -332,7 +340,10 @@ if (!$loggedIn) {
                             echo htmlspecialchars(file_get_contents($blacklistFilePath));
                         }
                     ?></textarea>
-                    <button type="submit" name="save_blacklist" style="margin-top: 10px;">保存黑名单</button>
+                    <div style="margin-top: 10px;">
+                        <button type="submit" name="save_blacklist">保存黑名单</button>
+                        <button type="button" onclick="document.getElementById('blacklist_content').value = '';" style="background-color: #ff4d4d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-left: 10px;">清空黑名单</button>
+                    </div>
                 </form>
             </div>
             
@@ -353,7 +364,10 @@ if (!$loggedIn) {
                             echo htmlspecialchars(file_get_contents($whitelistFilePath));
                         }
                     ?></textarea>
-                    <button type="submit" name="save_whitelist" style="margin-top: 10px;">保存白名单</button>
+                    <div style="margin-top: 10px;">
+                        <button type="submit" name="save_whitelist">保存白名单</button>
+                        <button type="button" onclick="document.getElementById('whitelist_content').value = '';" style="background-color: #ff4d4d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-left: 10px;">清空白名单</button>
+                    </div>
                 </form>
             </div>
             
@@ -374,25 +388,22 @@ if (!$loggedIn) {
                             echo htmlspecialchars(file_get_contents($ratelogFilePath));
                         }
                     ?></textarea>
-                    <button type="submit" name="save_ratelog" style="margin-top: 10px;">保存访问日志</button>
+                    <div style="margin-top: 10px;">
+                        <button type="submit" name="save_ratelog">保存访问日志</button>
+                        <button type="button" onclick="document.getElementById('ratelog_content').value = '';" style="background-color: #ff4d4d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-left: 10px;">清空访问日志</button>
+                    </div>
                 </form>
             </div>
             
-            <div id="preview">
-                <h3>配置预览 <button type="button" id="copyConfig">复制配置</button></h3>
-                <pre id="configPreview"></pre>
-            </div>
+            
+           
+              
+           
         </form>
     </div>
 
     <script>
-        // 复制配置到剪贴板
-        document.getElementById('copyConfig').addEventListener('click', function() {
-            const configText = document.getElementById('configPreview').textContent;
-            navigator.clipboard.writeText(configText)
-                .then(() => alert('配置已复制到剪贴板'))
-                .catch(err => console.error('复制失败:', err));
-        });
+        
         
         // 添加域名
         document.getElementById('addDomain').addEventListener('click', function() {

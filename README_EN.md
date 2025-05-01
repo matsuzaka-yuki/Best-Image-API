@@ -1,22 +1,28 @@
-Modern Random Image API with Intelligent Format Negotiation and Security Protection
+# Random Image API Service
 
-
+Modern random image API with intelligent format negotiation and security protection
 
 ![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
 
 ## Features
 
+Current version: v1.5
+- 😒Frontend refactored with Vue3
+- 🥪Optimized backend logic
+- 😶Fixed critical PHP injection vulnerability
+- 📸 Random mobile/PC images
+- 📸 Random image fetching
 - 🖼 Intelligent image format negotiation (WebP preferred)
-- 🔒 IP blacklist/whitelist and auto-ban
-- 🚦 Fine-grained rate limiting
-- 🔗 Domain anti-leech protection
+- 🔒 IP blacklist/whitelist with auto-ban
+- 🚦 Granular rate limiting
+- 🔗 Domain anti-hotlinking protection
 - ⚡ Redis acceleration support
 - 😉Nginx cache support
-- 📊 Access log recording
+- 📊 Access logging
 - 😊AVIF image support (in development)
 
-## Security Note
-- 🔑 Default admin password: 123456 (can be modified in configuration files)
+## Security Notice
+- 🔑 Admin default password: 123456 (can be modified in config file)
 
 ## Quick Deployment
 
@@ -25,11 +31,10 @@ Modern Random Image API with Intelligent Format Negotiation and Security Protect
 - GD image extension
 
 ### Usage
-- /admin directory is the backend for various settings
-- pc.txt/pe.txt store external image links (one per line), can also mix with other image APIs
-- generate_images.php is a GD-based image processor, requires password to generate other formats
-- API supports both local and external images, configurable via backend or manually
-- blacklist.txt and whitelist.txt for IP access control
-- rate_limit.txt for logging
-- Place categorized images in images folder (pc/pe)
-- Configure firewall and features in config file or via backend
+- /admin directory is the backend panel for various settings!
+- pc.txt/pe.txt store image URLs, one per line (can also input other image APIs to create hybrid API mode)
+- generate_images.php is a GD-based image processor, you can access it to generate other format files after entering password, please configure directory and password first!
+- API supports both local and external images, configurable via backend or manual config file modification
+- blacklist.txt and whitelist.txt are IP restriction config files, rate_limit.txt for logging
+- Please organize mobile/PC images in categories under images folder
+- Firewall and feature toggles can be configured in config file, use backend panel if unfamiliar with manual configuration
