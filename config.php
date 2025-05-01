@@ -8,7 +8,7 @@
     define('HOTLINK_PROTECTION', false);   // 防盗链保护开关
 
 // 访问频率限制配置
-$rateLimitThreshold = 15; // 每分钟最大请求数限制
+$rateLimitThreshold = 1; // 每分钟最大请求数限制
 
 // 支持的图片格式配置
 $supportedFormats = [

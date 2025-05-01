@@ -351,3 +351,23 @@ $currentUrl = rtrim($currentUrl, '/');
 </body>
 </html>
 
+
+<div class="card">
+    <h2>Redis连接测试</h2>
+    <button onclick="testRedisConnection()">测试Redis连接</button>
+    <div id="redisResult" style="margin-top: 10px;"></div>
+</div>
+
+<script>
+    function testRedisConnection() {
+        fetch('test_redis.php')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('redisResult').innerText = data;
+            })
+            .catch(error => {
+                document.getElementById('redisResult').innerText = '连接失败: ' + error;
+            });
+    }
+</script>
+

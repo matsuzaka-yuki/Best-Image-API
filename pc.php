@@ -1,5 +1,7 @@
 <?php
-require_once __DIR__ . '/config.php';
+// 读取JSON配置文件
+$configContent = file_get_contents(__DIR__ . '/admin/config.json');
+$config = json_decode($configContent, true);
 
 // 确保没有输出被发送
 ob_start();
@@ -12,14 +14,14 @@ $hasGD = extension_loaded('gd');
 $hasImageProcessing = $hasGD;
 
 // 检查维护模式
-if (MAINTENANCE_MODE) {
+if (!empty($config['maintenanceMode']) && $config['maintenanceMode']) {
     header('HTTP/1.1 503 Service Unavailable');
     header('X-Blocked-Reason: Maintenance Mode');
     die('系统维护中，请稍后再试');
 }
 
 // 检查访问限制功能是否启用
-if (RATE_LIMIT_ENABLED) {
+if (!empty($config['rateLimitEnabled']) && $config['rateLimitEnabled']) {
 
 // 获取访问者IP地址
 $clientIP = $_SERVER['REMOTE_ADDR'];
@@ -29,7 +31,7 @@ if (empty($clientIP)) {
 }
 
 // 检查黑名单
-$blacklist = file_exists(__DIR__ . '/blacklist.txt') ? file(__DIR__ . '/blacklist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
+$blacklist = file_exists(__DIR__ . '/admin/blacklist.txt') ? file(__DIR__ . '/admin/blacklist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
 if (!empty($blacklist) && in_array($clientIP, $blacklist)) {
     header('HTTP/1.1 403 Forbidden');
     header('X-Blocked-Reason: IP Blacklisted');
@@ -37,7 +39,7 @@ if (!empty($blacklist) && in_array($clientIP, $blacklist)) {
 }
 
 // 检查白名单
-$whitelist = file_exists(__DIR__ . '/whitelist.txt') ? file(__DIR__ . '/whitelist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
+$whitelist = file_exists(__DIR__ . '/admin/blacklist.txt') ? file(__DIR__ . '/admin/whitelist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
 if (!empty($whitelist) && !in_array($clientIP, $whitelist)) {
     header('HTTP/1.1 403 Forbidden');
     header('X-Blocked-Reason: IP Not Whitelisted');
@@ -45,7 +47,8 @@ if (!empty($whitelist) && !in_array($clientIP, $whitelist)) {
 }
 
 // 检查防盗链
-if (HOTLINK_PROTECTION && !empty($allowedDomains)) {
+$allowedDomains = isset($config['allowedDomains']) ? $config['allowedDomains'] : [];
+if (!empty($config['hotlinkProtection']) && $config['hotlinkProtection'] && !empty($allowedDomains)) {
     $referer = isset($_SERVER['HTTP_REFERER']) ? parse_url($_SERVER['HTTP_REFERER'], PHP_URL_HOST) : null;
     if ($referer && !in_array($referer, $allowedDomains)) {
         header('HTTP/1.1 403 Forbidden');
@@ -57,53 +60,61 @@ if (HOTLINK_PROTECTION && !empty($allowedDomains)) {
 }
 
 // 检查访问频率限制
-$rateLimitFile = __DIR__ . '/rate_limit.txt';
+$rateLimitFile = __DIR__ . '/admin/rate_limit.txt';
 
+// 获取白名单IP列表
+$whitelist = file_exists(__DIR__ . '/admin/whitelist.txt') ? file(__DIR__ . '/admin/whitelist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
 
-
-// 记录访问频率
-$now = time();
-$rateData = [];
-if (file_exists($rateLimitFile)) {
-    $rateData = file($rateLimitFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-}
-
-// 清理过期的访问记录
-$rateData = array_filter($rateData, function($entry) use ($now) {
-    list($ip, $timestamp) = explode('|', $entry);
-    return $now - $timestamp <= 60; // 只保留60秒内的记录
-});
-
-// 统计当前IP的访问次数
-$currentIPCount = 0;
-foreach ($rateData as $entry) {
-    list($ip, $timestamp) = explode('|', $entry);
-    if ($ip === $clientIP) {
-        $currentIPCount++;
+// 如果IP在白名单中，则跳过频率限制检查
+if (!empty($whitelist) && in_array($clientIP, $whitelist)) {
+    // 白名单IP不受频率限制
+} else {
+    // 记录访问频率
+    $now = time();
+    $rateData = [];
+    if (file_exists($rateLimitFile)) {
+        $rateData = file($rateLimitFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     }
-}
 
-// 添加当前访问记录
-$rateData[] = $clientIP . '|' . $now;
-file_put_contents($rateLimitFile, implode("\n", $rateData));
+    // 清理过期的访问记录
+    $rateData = array_filter($rateData, function($entry) use ($now) {
+        list($ip, $timestamp) = explode('|', $entry);
+        return $now - $timestamp <= 60; // 只保留60秒内的记录
+    });
 
-// 检查是否超过限制
-if ($currentIPCount >= $rateLimitThreshold) {
-    // 添加到永久黑名单
-    $blacklist = file_exists(__DIR__ . '/blacklist.txt') ? 
-        file(__DIR__ . '/blacklist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
-    if (!in_array($clientIP, $blacklist)) {
-        $blacklist[] = $clientIP;
-        file_put_contents(__DIR__ . '/blacklist.txt', implode("\n", $blacklist));
+    // 统计当前IP的访问次数
+    $currentIPCount = 0;
+    foreach ($rateData as $entry) {
+        list($ip, $timestamp) = explode('|', $entry);
+        if ($ip === $clientIP) {
+            $currentIPCount++;
+        }
     }
-    
-    header('HTTP/1.1 429 Too Many Requests');
-    header('X-Blocked-Reason: Rate Limit Exceeded');
-    die('Access denied: Your IP has been permanently blocked due to excessive requests');
+
+    // 添加当前访问记录
+    $rateData[] = $clientIP . '|' . $now;
+    file_put_contents($rateLimitFile, implode("\n", $rateData));
+
+    // 检查是否超过限制
+    $rateLimitThreshold = isset($config['rateLimitThreshold']) ? $config['rateLimitThreshold'] : 60;
+    if ($currentIPCount >= $rateLimitThreshold) {
+        // 添加到永久黑名单
+        $blacklist = file_exists(__DIR__ . '/admin/blacklist.txt') ? 
+            file(__DIR__ . '/admin/blacklist.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
+        if (!in_array($clientIP, $blacklist)) {
+            $blacklist[] = $clientIP;
+            file_put_contents(__DIR__ . '/admin/blacklist.txt', implode("\n", $blacklist));
+        }
+        
+        header('HTTP/1.1 429 Too Many Requests');
+        header('X-Blocked-Reason: Rate Limit Exceeded');
+        die('Access denied: Your IP has been permanently blocked due to excessive requests');
+    }
 }
 
 // 根据模式选择处理方式
-if (REDIRECT_MODE == 1) {
+$redirectMode = isset($config['redirectMode']) ? $config['redirectMode'] : 1;
+if ($redirectMode == 1) {
     // 模式1：从目录读取图片
     $imageDir = __DIR__ . '/images/pc/';
     if (!is_dir($imageDir)) {
@@ -134,7 +145,7 @@ $acceptHeader = isset($_SERVER['HTTP_ACCEPT']) ? $_SERVER['HTTP_ACCEPT'] : '';
 // 定义支持的图片格式及其优先级
 $supportedFormats = [];
 
-if (SMART_FORMAT_SELECTION) {
+if (!empty($config['smartFormatSelection']) && $config['smartFormatSelection']) {
     // 智能格式选择模式
     // 检查是否支持WebP
     if (strpos($acceptHeader, 'image/webp') !== false) {
