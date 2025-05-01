@@ -95,6 +95,8 @@ if ($loggedIn && isset($_POST['save_blacklist'])) {
     }
 }
 
+
+
 // 处理白名单文件编辑
 if ($loggedIn && isset($_POST['save_whitelist'])) {
     $whitelistContent = $_POST['whitelist_content'];
@@ -262,32 +264,11 @@ if (!$loggedIn) {
                 <label for="rateLimitThreshold">每分钟单IP最大请求数限制:</label>
                 <input type="number" id="rateLimitThreshold" name="rateLimitThreshold" value="<?php echo isset($_POST['rateLimitThreshold']) ? htmlspecialchars($_POST['rateLimitThreshold']) : (isset($config['rateLimitThreshold']) ? htmlspecialchars($config['rateLimitThreshold']) : '1'); ?>" min="1">
             </div>
+           
             
             <div class="section">
-                <h2 class="section-title">支持的图片格式</h2>
-                <div id="imageFormats">
-                    <label>
-                        <input type="checkbox" name="format[]" value="webp" checked> WebP
-                    </label>
-                    <label>
-                        <input type="checkbox" name="format[]" value="jpg" checked> JPG
-                    </label>
-                    <label>
-                        <input type="checkbox" name="format[]" value="jpeg" checked> JPEG
-                    </label>
-                    <label>
-                        <input type="checkbox" name="format[]" value="png" checked> PNG
-                    </label>
-                    <label>
-                        <input type="checkbox" name="format[]" value="gif" checked> GIF
-                    </label>
-                </div>
-            </div>
-            
-            <div class="section">
-                <h2 class="section-title">文件路径配置</h2>
-                <label for="imageDir">图片存储目录:</label>
-                <input type="text" id="imageDir" name="imageDir" value="images/">
+               <h2 class="section-title">支持的图片格式</h2>
+                
                 
                 <label for="blacklistFile">IP黑名单文件路径:</label>
                 <input type="text" id="blacklistFile" name="blacklistFile" value="blacklist.txt">
@@ -519,3 +500,5 @@ if (!$loggedIn) {
     </script>
 </body>
 </html>
+
+

@@ -6,15 +6,9 @@
     "nginxCacheEnabled": false,
     "redisEnabled": false,
     "redirectMode": "1",
-    "rateLimitThreshold": "1",
-    "supportedFormats": [
-        "webp",
-        "jpg",
-        "jpeg",
-        "png",
-        "gif"
-    ],
-    "imageDir": "images\/",
+    "rateLimitThreshold": "15",
+    "supportedFormats": [],
+    "imageDir": null,
     "blacklistFile": "blacklist.txt",
     "whitelistFile": "whitelist.txt",
     "rateLimitFile": "rate_limit.txt",
