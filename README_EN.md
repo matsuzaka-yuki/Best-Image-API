@@ -1,20 +1,19 @@
-# Random Image API Service
+Modern Random Image API with Intelligent Format Negotiation and Security Protection
 
-Modern random image API with smart format negotiation and security protection
-
+[中文](README.md) | [English](README_en.md) | [日本語](README_ja.md) | [繁體中文](README_zh-TW.md)
 
 ![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
 
-
 ## Features
 
-- 🖼 Smart image format negotiation (WebP first)
-- 🔒 IP blacklist/whitelist with auto-ban
+- 🖼 Intelligent image format negotiation (WebP preferred)
+- 🔒 IP blacklist/whitelist and auto-ban
 - 🚦 Fine-grained rate limiting
-- 🔗 Hotlink protection
-- ⚡ Redis acceleration (in development)
-- 📊 Access logging
-- 😊 AVIF image support (in development)
+- 🔗 Domain anti-leech protection
+- ⚡ Redis acceleration support
+- 😉Nginx cache support
+- 📊 Access log recording
+- 😊AVIF image support (in development)
 
 ## Quick Deployment
 
@@ -23,10 +22,11 @@ Modern random image API with smart format negotiation and security protection
 - GD image extension
 
 ### Usage
-- admin.html is the admin panel for quick configuration editing (no password protection, you can delete it or set up whitelist access rules)
-- pc.txt/pe.txt store image URLs, one per line (can also mix with other image APIs)
-- generate_images.php is a GD-based image processor (configure directory and password before use)
-- Supports both local and external images (configurable in admin panel or config file)
-- blacklist.txt and whitelist.txt for IP restrictions, rate_limit.txt for logging
-- Place categorized images in images folder
-- Configure firewall and features in config file (or use admin.html)
+- /admin directory is the backend for various settings
+- pc.txt/pe.txt store external image links (one per line), can also mix with other image APIs
+- generate_images.php is a GD-based image processor, requires password to generate other formats
+- API supports both local and external images, configurable via backend or manually
+- blacklist.txt and whitelist.txt for IP access control
+- rate_limit.txt for logging
+- Place categorized images in images folder (pc/pe)
+- Configure firewall and features in config file or via backend

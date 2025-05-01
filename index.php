@@ -191,8 +191,9 @@
                 <li>🔒 IP黑白名单与自动封禁</li>
                 <li>🚦 精细化速率限制</li>
                 <li>🔗 域名防盗链保护</li>
-                <li>⚡ Redis加速支持(开发中)</li>
+                <li>⚡ Redis加速支持</li>
                 <li>📊 访问日志记录</li>
+                <li>😉Nginx缓存支持</li>
                 <li>😊 AVIF图片支持(开发中)</li>
             </ul>
             
@@ -206,7 +207,7 @@
             
             <h3>使用说明</h3>
             <ul>
-                <li><strong>admin.html</strong>为后台管理文件，用于快速编辑配置，但是由于没有密码保护，你可以删掉或者根据你的服务器编写白名单访问规则</li>
+                <li><strong>/admin目录</strong>为程序后台，可以进行各种设定！</li>
                 <li><strong>pc.txt/pe.txt</strong>分别存储图片外链，一行一条(也可以填写其他图片API做成混合接口模式)</li>
                 <li><strong>generate_images.php</strong>是一个基于GD扩展的图片处理文件，你可以访问他，输入密码后可以生成其他格式的文件，处理前请先打开文件配置目录，也可以设定密码！</li>
                 <li>API支持本地图片和外链图片功能，可以在后台设定或者手动修改配置文件</li>
@@ -237,7 +238,16 @@ $currentUrl = rtrim($currentUrl, '/');
             <h2 id="basic">版本号：1.2</h2>
             
             <div class="code-copy" id="api-url-container">
-             1.添加前端主页
+             1.Nginx缓存支持
+             2.redis支持
+             3.PHP后台支持
+             4.防盗链支持
+             5.IP黑白名单支持
+             6.访问频率限制
+             7.访问日志记录
+             8.图片格式协商
+             9.图片缓存
+             10.图片压缩
             </div>
         </div>
   
