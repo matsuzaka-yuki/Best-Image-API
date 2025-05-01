@@ -1,6 +1,6 @@
 Modern Random Image API with Intelligent Format Negotiation and Security Protection
 
-[中文](README.md) | [English](README_en.md) | [日本語](README_ja.md) | [繁體中文](README_zh-TW.md)
+
 
 ![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
 
