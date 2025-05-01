@@ -291,14 +291,23 @@ if (!$loggedIn) {
             <div class="section">
                 <h2 class="section-title">防盗链允许域名</h2>
                 <div id="allowedDomains">
-                    <div class="domain-entry">
-                        <input type="text" class="domain" name="domain[]" value="example.com">
-                        <button type="button" class="remove-domain">删除</button>
-                    </div>
-                    <div class="domain-entry">
-                        <input type="text" class="domain" name="domain[]" value="yourdomain.com">
-                        <button type="button" class="remove-domain">删除</button>
-                    </div>
+                    <?php if (isset($config['allowedDomains']) && is_array($config['allowedDomains']) && !empty($config['allowedDomains'])): ?>
+                        <?php foreach ($config['allowedDomains'] as $domain): ?>
+                            <div class="domain-entry">
+                                <input type="text" class="domain" name="domain[]" value="<?php echo htmlspecialchars($domain); ?>">
+                                <button type="button" class="remove-domain">删除</button>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="domain-entry">
+                            <input type="text" class="domain" name="domain[]" value="example.com">
+                            <button type="button" class="remove-domain">删除</button>
+                        </div>
+                        <div class="domain-entry">
+                            <input type="text" class="domain" name="domain[]" value="yourdomain.com">
+                            <button type="button" class="remove-domain">删除</button>
+                        </div>
+                    <?php endif; ?>
                 </div>
                 <button type="button" id="addDomain">添加域名</button>
             </div>
@@ -443,8 +452,9 @@ if (!$loggedIn) {
                 redisEnabled: document.getElementById('redisEnabled').checked,
                 redirectMode: document.getElementById('redirectMode').value,
                 rateLimitThreshold: document.getElementById('rateLimitThreshold').value,
-                supportedFormats: Array.from(document.querySelectorAll('input[name="format[]"]:checked')).map(el => el.value),
-                imageDir: document.getElementById('imageDir').value,
+                // 移除对不存在元素的引用
+                // supportedFormats: Array.from(document.querySelectorAll('input[name="format[]"]:checked')).map(el => el.value),
+                // imageDir: document.getElementById('imageDir').value,
                 blacklistFile: document.getElementById('blacklistFile').value,
                 whitelistFile: document.getElementById('whitelistFile').value,
                 rateLimitFile: document.getElementById('rateLimitFile').value,
@@ -455,7 +465,11 @@ if (!$loggedIn) {
                 redisDatabase: document.getElementById('redisDatabase').value
             };
             
-            document.getElementById('configPreview').textContent = JSON.stringify(config, null, 2);
+            // 如果configPreview元素不存在，则不更新
+            const configPreviewElement = document.getElementById('configPreview');
+            if (configPreviewElement) {
+                configPreviewElement.textContent = JSON.stringify(config, null, 2);
+            }
         }
         
         // 初始化配置预览
@@ -471,7 +485,7 @@ if (!$loggedIn) {
             const filePath = this.value;
             document.querySelector('input[name="blacklist_file_path"]').value = filePath;
             // 使用AJAX请求获取文件内容
-            fetch('admin.php?action=get_file_content&file=' + encodeURIComponent(filePath))
+            fetch('index.php?action=get_file_content&file=' + encodeURIComponent(filePath))
                 .then(response => response.text())
                 .then(content => {
                     document.getElementById('blacklist_content').value = content;
@@ -485,7 +499,7 @@ if (!$loggedIn) {
             const filePath = this.value;
             document.querySelector('input[name="whitelist_file_path"]').value = filePath;
             // 使用AJAX请求获取文件内容
-            fetch('admin.php?action=get_file_content&file=' + encodeURIComponent(filePath))
+            fetch('index.php?action=get_file_content&file=' + encodeURIComponent(filePath))
                 .then(response => response.text())
                 .then(content => {
                     document.getElementById('whitelist_content').value = content;
@@ -499,7 +513,7 @@ if (!$loggedIn) {
             const filePath = this.value;
             document.querySelector('input[name="ratelog_file_path"]').value = filePath;
             // 使用AJAX请求获取文件内容
-            fetch('admin.php?action=get_file_content&file=' + encodeURIComponent(filePath))
+            fetch('index.php?action=get_file_content&file=' + encodeURIComponent(filePath))
                 .then(response => response.text())
                 .then(content => {
                     document.getElementById('ratelog_content').value = content;

@@ -14,7 +14,9 @@
     "rateLimitFile": "rate_limit.txt",
     "allowedDomains": [
         "example.com",
-        "yourdomain.com"
+        "yourdomain.com",
+        "1212121",
+        "1212"
     ],
     "redisHost": "127.0.0.1",
     "redisPort": "6379",
