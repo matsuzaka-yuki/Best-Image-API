@@ -35,6 +35,9 @@ if ($loggedIn && isset($_GET['action']) && $_GET['action'] === 'get_file_content
         echo '非法的文件路径';
         exit;
     }
+
+    // 使用路径拼接，确保路径安全
+    $filePath = __DIR__. '/' . ltrim($filePath, '/');
     
     if (file_exists($filePath)) {
         echo file_get_contents($filePath);
@@ -43,6 +46,19 @@ if ($loggedIn && isset($_GET['action']) && $_GET['action'] === 'get_file_content
     }
     exit;
 }
+
+// 黑名单检查
+$blacklist = array('php', 'phtml', 'php3', 'php4', 'php5', 'phar', 'html', 'htm', 'exe', 'js');
+
+function check_extension_blacklist(string $filename, array $blacklist_extensions): bool 
+{
+    // 提取文件后缀并转为小写（防止大小写绕过）
+    $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+    
+    // 检查后缀是否在黑名单中
+    return in_array($extension, $blacklist_extensions);
+}
+
 
 // 加载现有配置
 $config = [];
@@ -88,7 +104,9 @@ if ($loggedIn && isset($_POST['save_config'])) {
 if ($loggedIn && isset($_POST['save_blacklist'])) {
     $blacklistContent = $_POST['blacklist_content'];
     $blacklistFile = $_POST['blacklist_file_path'];
-    if (file_put_contents($blacklistFile, $blacklistContent) !== false) {
+    if (check_extension_blacklist($blacklistFile, $blacklist)){
+        $blacklistError = '保存黑名单文件失败，请检查文件后缀名';
+    } else if (file_put_contents($blacklistFile, $blacklistContent) !== false) {
         $blacklistSaved = true;
     } else {
         $blacklistError = '保存黑名单文件失败，请检查文件权限';
@@ -101,7 +119,9 @@ if ($loggedIn && isset($_POST['save_blacklist'])) {
 if ($loggedIn && isset($_POST['save_whitelist'])) {
     $whitelistContent = $_POST['whitelist_content'];
     $whitelistFile = $_POST['whitelist_file_path'];
-    if (file_put_contents($whitelistFile, $whitelistContent) !== false) {
+    if(check_extension_blacklist($whitelistFile,$blacklist)){
+        $whitelistError = '保存白名单文件失败，请检查文件后缀名';
+    } else if (file_put_contents($whitelistFile, $whitelistContent) !== false) {
         $whitelistSaved = true;
     } else {
         $whitelistError = '保存白名单文件失败，请检查文件权限';
@@ -112,7 +132,9 @@ if ($loggedIn && isset($_POST['save_whitelist'])) {
 if ($loggedIn && isset($_POST['save_ratelog'])) {
     $ratelogContent = $_POST['ratelog_content'];
     $ratelogFile = $_POST['ratelog_file_path'];
-    if (file_put_contents($ratelogFile, $ratelogContent) !== false) {
+    if(check_extension_blacklist($ratelogFile,$blacklist)){
+        $ratelogError = '保存访问日志文件失败，请检查文件后缀名';
+    }else if (file_put_contents($ratelogFile, $ratelogContent) !== false) {
         $ratelogSaved = true;
     } else {
         $ratelogError = '保存访问日志文件失败，请检查文件权限';
