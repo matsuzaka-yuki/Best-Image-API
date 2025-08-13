@@ -2,7 +2,7 @@
 
 現代隨機圖片API，支援智慧格式協商、安全防護
 
-![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
+![image.png](image.png)
 
 ## 功能特性
 

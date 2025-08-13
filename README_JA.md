@@ -2,7 +2,7 @@
 
 現代的なランダム画像API、インテリジェントなフォーマットネゴシエーションとセキュリティ保護をサポート
 
-![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
+![image.png](image.png)
 
 ## 機能特徴
 

@@ -2,7 +2,7 @@
 
 Modern random image API with intelligent format negotiation and security protection
 
-![logo_20250430_uugai.com_1746025757985.png](https://img.picui.cn/free/2025/04/30/68123d2f187e0.png)
+![image.png](image.png)
 
 ## Features
 
